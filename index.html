@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Login/Registro - Glassmorphism</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .glass-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.3);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4);
+        }
+
+        .glass-button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .glass-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .toggle-form {
+            color: rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-form:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .success-message {
+            color: #51cf66;
+            font-size: 0.875rem;
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container mx-auto px-4">
+        <!-- Login Form -->
+        <div id="loginForm" class="glass-card p-8 rounded-2xl w-full max-w-md mx-auto floating">
+            <div class="text-center mb-8">
+                <i class="fas fa-user-circle text-6xl text-white mb-4"></i>
+                <h1 class="text-3xl font-bold text-white">Bem-vindo de volta</h1>
+                <p class="text-white opacity-80 mt-2">Faça login para acessar sua conta</p>
+            </div>
+
+            <form id="loginFormContent" class="space-y-4">
+                <div id="loginErrorMessage" class="error-message text-center"></div>
+
+                <div>
+                    <label class="block text-white text-sm font-medium mb-1">Email</label>
+                    <input type="email" id="loginEmail" required
+                        class="w-full px-4 py-3 rounded-lg glass-input placeholder-white">
+                    <div id="loginEmailError" class="error-message">Por favor, insira um email válido</div>
+                </div>
+
+                <div>
+                    <label class="block text-white text-sm font-medium mb-1">Senha</label>
+                    <input type="password" id="loginPassword" required
+                        class="w-full px-4 py-3 rounded-lg glass-input placeholder-white">
+                    <div id="loginPasswordError" class="error-message">Por favor, insira sua senha</div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="rememberMe" class="mr-2">
+                        <label for="rememberMe" class="text-white text-sm">Lembrar de mim</label>
+                    </div>
+                    <a href="#" class="text-white text-sm toggle-form">Esqueceu a senha?</a>
+                </div>
+
+                <button type="submit"
+                    class="w-full px-6 py-3 rounded-lg glass-button text-white font-medium flex items-center justify-center">
+                    <i class="fas fa-sign-in-alt mr-2"></i> Entrar
+                </button>
+
+                <div class="text-center mt-4">
+                    <p class="text-white">Não tem uma conta? <span class="toggle-form font-medium">Registre-se</span>
+                    </p>
+                </div>
+            </form>
+        </div>
+
+        <!-- Register Form -->
+        <div id="registerForm" class="glass-card p-8 rounded-2xl w-full max-w-md mx-auto floating hidden">
+            <div class="text-center mb-8">
+                <i class="fas fa-user-plus text-6xl text-white mb-4"></i>
+                <h1 class="text-3xl font-bold text-white">Crie sua conta</h1>
+                <p class="text-white opacity-80 mt-2">Junte-se a nós hoje mesmo</p>
+            </div>
+
+            <form id="registerFormContent" class="space-y-4">
+                <div id="registerSuccessMessage" class="success-message"></div>
+                <div id="registerErrorMessage" class="error-message text-center"></div>
+
+                <div>
+                    <label class="block text-white text-sm font-medium mb-1">Nome completo</label>
+                    <input type="text" id="registerName" required
+                        class="w-full px-4 py-3 rounded-lg glass-input placeholder-white">
+                    <div id="registerNameError" class="error-message">Por favor, insira seu nome</div>
+                </div>
+
+                <div>
+                    <label class="block text-white text-sm font-medium mb-1">Email</label>
+                    <input type="email" id="registerEmail" required
+                        class="w-full px-4 py-3 rounded-lg glass-input placeholder-white">
+                    <div id="registerEmailError" class="error-message">Por favor, insira um email válido</div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-white text-sm font-medium mb-1">Senha</label>
+                        <input type="password" id="registerPassword" required
+                            class="w-full px-4 py-3 rounded-lg glass-input placeholder-white">
+                        <div id="registerPasswordError" class="error-message">Mínimo 6 caracteres</div>
+                    </div>
+                    <div>
+                        <label class="block text-white text-sm font-medium mb-1">Confirmar senha</label>
+                        <input type="password" id="registerConfirmPassword" required
+                            class="w-full px-4 py-3 rounded-lg glass-input placeholder-white">
+                        <div id="registerConfirmPasswordError" class="error-message">As senhas não coincidem</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center">
+                    <input type="checkbox" id="acceptTerms" required class="mr-2">
+                    <label for="acceptTerms" class="text-white text-sm">Eu concordo com os <a href="#"
+                            class="toggle-form">Termos de Serviço</a></label>
+                </div>
+                <div id="acceptTermsError" class="error-message">Você deve aceitar os termos</div>
+
+                <button type="submit"
+                    class="w-full px-6 py-3 rounded-lg glass-button text-white font-medium flex items-center justify-center">
+                    <i class="fas fa-user-plus mr-2"></i> Registrar
+                </button>
+
+                <div class="text-center mt-4">
+                    <p class="text-white">Já tem uma conta? <span class="toggle-form font-medium">Faça login</span></p>
+                </div>
+            </form>
+        </div>
+
+        <!-- Forgot Password Form -->
+        <div id="forgotPasswordForm" class="glass-card p-8 rounded-2xl w-full max-w-md mx-auto floating hidden">
+            <div class="text-center mb-8">
+                <i class="fas fa-key text-6xl text-white mb-4"></i>
+                <h1 class="text-3xl font-bold text-white">Recuperar senha</h1>
+                <p class="text-white opacity-80 mt-2">Insira seu email para redefinir sua senha</p>
+            </div>
+
+            <form id="forgotPasswordFormContent" class="space-y-4">
+                <div id="forgotPasswordSuccessMessage" class="success-message"></div>
+                <div id="forgotPasswordErrorMessage" class="error-message text-center"></div>
+
+                <div>
+                    <label class="block text-white text-sm font-medium mb-1">Email</label>
+                    <input type="email" id="forgotPasswordEmail" required
+                        class="w-full px-4 py-3 rounded-lg glass-input placeholder-white">
+                    <div id="forgotPasswordEmailError" class="error-message">Por favor, insira um email válido</div>
+                </div>
+
+                <button type="submit"
+                    class="w-full px-6 py-3 rounded-lg glass-button text-white font-medium flex items-center justify-center">
+                    <i class="fas fa-paper-plane mr-2"></i> Enviar link
+                </button>
+
+                <div class="text-center mt-4">
+                    <p class="text-white">Lembrou sua senha? <span class="toggle-form font-medium">Faça login</span></p>
+                </div>
+            </form>
+        </div>
+
+        <!-- Dashboard (Logged In) -->
+        <div id="dashboard" class="glass-card p-8 rounded-2xl w-full max-w-md mx-auto floating hidden">
+            <div class="text-center mb-8">
+                <i class="fas fa-user-shield text-6xl text-white mb-4"></i>
+                <h1 class="text-3xl font-bold text-white">Bem-vindo, <span id="userName"></span>!</h1>
+                <p class="text-white opacity-80 mt-2">Você está logado com sucesso</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="p-4 rounded-lg bg-white bg-opacity-10">
+                    <p class="text-white"><i class="fas fa-envelope mr-2"></i> <span id="userEmail"></span></p>
+                </div>
+
+                <div class="p-4 rounded-lg bg-white bg-opacity-10">
+                    <p class="text-white"><i class="fas fa-calendar-alt mr-2"></i> Membro desde: <span
+                            id="joinDate"></span></p>
+                </div>
+
+                <button id="logoutButton"
+                    class="w-full px-6 py-3 rounded-lg glass-button text-white font-medium flex items-center justify-center mt-6">
+                    <i class="fas fa-sign-out-alt mr-2"></i> Sair
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Elementos dos formulários
+            const loginForm = document.getElementById('loginForm');
+            const loginFormContent = document.getElementById('loginFormContent');
+            const loginEmail = document.getElementById('loginEmail');
+            const loginPassword = document.getElementById('loginPassword');
+            const loginErrorMessage = document.getElementById('loginErrorMessage');
+
+            const registerForm = document.getElementById('registerForm');
+            const registerFormContent = document.getElementById('registerFormContent');
+            const registerName = document.getElementById('registerName');
+            const registerEmail = document.getElementById('registerEmail');
+            const registerPassword = document.getElementById('registerPassword');
+            const registerConfirmPassword = document.getElementById('registerConfirmPassword');
+            const acceptTerms = document.getElementById('acceptTerms');
+            const registerSuccessMessage = document.getElementById('registerSuccessMessage');
+            const registerErrorMessage = document.getElementById('registerErrorMessage');
+
+            const forgotPasswordForm = document.getElementById('forgotPasswordForm');
+            const forgotPasswordFormContent = document.getElementById('forgotPasswordFormContent');
+            const forgotPasswordEmail = document.getElementById('forgotPasswordEmail');
+            const forgotPasswordSuccessMessage = document.getElementById('forgotPasswordSuccessMessage');
+            const forgotPasswordErrorMessage = document.getElementById('forgotPasswordErrorMessage');
+
+            const dashboard = document.getElementById('dashboard');
+            const userName = document.getElementById('userName');
+            const userEmail = document.getElementById('userEmail');
+            const joinDate = document.getElementById('joinDate');
+            const logoutButton = document.getElementById('logoutButton');
+
+            // Toggle entre formulários
+            const toggleLinks = document.querySelectorAll('.toggle-form');
+            toggleLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    if (this.textContent === 'Registre-se' || this.textContent === 'Faça login') {
+                        loginForm.classList.toggle('hidden');
+                        registerForm.classList.toggle('hidden');
+                        forgotPasswordForm.classList.add('hidden');
+                    } else if (this.textContent === 'Esqueceu a senha?') {
+                        loginForm.classList.add('hidden');
+                        registerForm.classList.add('hidden');
+                        forgotPasswordForm.classList.remove('hidden');
+                    }
+
+                    // Limpar mensagens de erro
+                    clearErrorMessages();
+                });
+            });
+
+            // Limpar mensagens de erro
+            function clearErrorMessages() {
+                document.querySelectorAll('.error-message').forEach(el => {
+                    el.style.display = 'none';
+                });
+
+                loginErrorMessage.textContent = '';
+                registerErrorMessage.textContent = '';
+                forgotPasswordErrorMessage.textContent = '';
+
+                if (registerSuccessMessage) registerSuccessMessage.style.display = 'none';
+                if (forgotPasswordSuccessMessage) forgotPasswordSuccessMessage.style.display = 'none';
+            }
+
+            // Validação de formulário
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+
+            // Armazenamento de usuários
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+
+            // Registrar novo usuário
+            registerFormContent.addEventListener('submit', function (e) {
+                e.preventDefault();
+                clearErrorMessages();
+
+                let isValid = true;
+
+                // Validar nome
+                if (!registerName.value.trim()) {
+                    document.getElementById('registerNameError').style.display = 'block';
+                    isValid = false;
+                }
+
+                // Validar email
+                if (!validateEmail(registerEmail.value)) {
+                    document.getElementById('registerEmailError').style.display = 'block';
+                    isValid = false;
+                }
+
+                // Validar senha
+                if (registerPassword.value.length < 6) {
+                    document.getElementById('registerPasswordError').style.display = 'block';
+                    isValid = false;
+                }
+
+                // Validar confirmação de senha
+                if (registerPassword.value !== registerConfirmPassword.value) {
+                    document.getElementById('registerConfirmPasswordError').style.display = 'block';
+                    isValid = false;
+                }
+
+                // Validar termos
+                if (!acceptTerms.checked) {
+                    document.getElementById('acceptTermsError').style.display = 'block';
+                    isValid = false;
+                }
+
+                // Verificar se email já existe
+                const emailExists = users.some(user => user.email === registerEmail.value);
+                if (emailExists) {
+                    registerErrorMessage.textContent = 'Este email já está registrado';
+                    registerErrorMessage.style.display = 'block';
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    // Criar novo usuário
+                    const newUser = {
+                        name: registerName.value.trim(),
+                        email: registerEmail.value,
+                        password: registerPassword.value,
+                        joinDate: new Date().toLocaleDateString('pt-BR')
+                    };
+
+                    users.push(newUser);
+                    localStorage.setItem('users', JSON.stringify(users));
+
+                    // Mostrar mensagem de sucesso
+                    registerSuccessMessage.textContent = 'Conta criada com sucesso!';
+                    registerSuccessMessage.style.display = 'block';
+
+                    // Limpar formulário
+                    registerFormContent.reset();
+
+                    // Mostrar formulário de login após 2 segundos
+                    setTimeout(() => {
+                        registerForm.classList.add('hidden');
+                        loginForm.classList.remove('hidden');
+                        registerSuccessMessage.style.display = 'none';
+                    }, 2000);
+                }
+            });
+
+            // Login de usuário
+            loginFormContent.addEventListener('submit', function (e) {
+                e.preventDefault();
+                clearErrorMessages();
+
+                let isValid = true;
+
+                // Validar email
+                if (!validateEmail(loginEmail.value)) {
+                    document.getElementById('loginEmailError').style.display = 'block';
+                    isValid = false;
+                }
+
+                // Validar senha
+                if (!loginPassword.value) {
+                    document.getElementById('loginPasswordError').style.display = 'block';
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    // Verificar credenciais
+                    const user = users.find(user =>
+                        user.email === loginEmail.value &&
+                        user.password === loginPassword.value
+                    );
+
+                    if (user) {
+                        // Login bem-sucedido
+                        loginForm.classList.add('hidden');
+                        dashboard.classList.remove('hidden');
+
+                        // Preencher informações do usuário
+                        userName.textContent = user.name;
+                        userEmail.textContent = user.email;
+                        joinDate.textContent = user.joinDate;
+
+                        // Armazenar sessão
+                        sessionStorage.setItem('loggedInUser', JSON.stringify(user));
+                    } else {
+                        loginErrorMessage.textContent = 'Email ou senha incorretos';
+                        loginErrorMessage.style.display = 'block';
+                    }
+                }
+            });
+
+            // Esqueci a senha
+            forgotPasswordFormContent.addEventListener('submit', function (e) {
+                e.preventDefault();
+                clearErrorMessages();
+
+                let isValid = true;
+
+                // Validar email
+                if (!validateEmail(forgotPasswordEmail.value)) {
+                    document.getElementById('forgotPasswordEmailError').style.display = 'block';
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    // Verificar se email existe
+                    const userExists = users.some(user => user.email === forgotPasswordEmail.value);
+
+                    if (userExists) {
+                        forgotPasswordSuccessMessage.textContent = 'Um link para redefinição de senha foi enviado para seu email';
+                        forgotPasswordSuccessMessage.style.display = 'block';
+
+                        // Limpar formulário
+                        forgotPasswordFormContent.reset();
+
+                        // Mostrar formulário de login após 3 segundos
+                        setTimeout(() => {
+                            forgotPasswordForm.classList.add('hidden');
+                            loginForm.classList.remove('hidden');
+                            forgotPasswordSuccessMessage.style.display = 'none';
+                        }, 3000);
+                    } else {
+                        forgotPasswordErrorMessage.textContent = 'Nenhuma conta encontrada com este email';
+                        forgotPasswordErrorMessage.style.display = 'block';
+                    }
+                }
+            });
+
+            // Logout
+            logoutButton.addEventListener('click', function () {
+                sessionStorage.removeItem('loggedInUser');
+                dashboard.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+                loginFormContent.reset();
+            });
+
+            // Verificar se usuário já está logado
+            const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+            if (loggedInUser) {
+                loginForm.classList.add('hidden');
+                dashboard.classList.remove('hidden');
+
+                // Preencher informações do usuário
+                userName.textContent = loggedInUser.name;
+                userEmail.textContent = loggedInUser.email;
+                joinDate.textContent = loggedInUser.joinDate;
+            }
+        });
+    </script>
+</body>
+
+</html>
